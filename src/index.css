@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --plaster: #ECE6DA;
+  --paper: #F8F5EE;
+  --ink: #201F1B;
+  --ink-soft: #5B564C;
+  --brass: #A9763D;
+  --brass-dark: #8A5F2E;
+  --teal: #1E3A35;
+  --teal-light: #2C4F47;
+  --line: rgba(32,31,27,0.16);
+  --line-strong: rgba(32,31,27,0.34);
+  --footer-dark: #16291F;
+  --wa-green: #25D366;
+  --display: 'Fraunces', 'Iowan Old Style', serif;
+  --body: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  background-color: var(--plaster);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar until scrolling */
+body::-webkit-scrollbar { width: 6px; }
+body::-webkit-scrollbar-track { background: transparent; }
+body::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; opacity: 0; }
+
+/* Blueprint grid overlay for light sections */
+.blueprint-grid {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(32,31,27,0.03) 0px 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, rgba(32,31,27,0.03) 0px 1px, transparent 1px 60px);
+}
+
+/* Section divider */
+.divider-brass {
+  background: linear-gradient(90deg, transparent, rgba(169,118,61,0.4) 30%, rgba(169,118,61,0.4) 70%, transparent);
+  height: 1px;
+  border: none;
+}
+
+/* Custom cursor */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: opacity 0.3s;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+  margin: -3px 0 0 -3px;
+}
+
+.cursor-ring {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(169,118,61,0.5);
+  margin: -14px 0 0 -14px;
+}
+
+/* Page transition curtain */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--teal);
+  z-index: 9998;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.page-curtain.entering {
+  transform: scaleX(1);
+  transition: transform 320ms cubic-bezier(0.76,0,0.24,1);
+}
+
+.page-curtain.exiting {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.76,0,0.24,1);
+}
+
+/* Kinetic typography */
+.char-reveal {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.char-reveal span {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+
+.char-reveal.revealed span {
+  transform: translateY(0);
+}
+
+/* Word slide-up reveal (used for the hero headline). Transform + opacity
+   only, so it runs on the compositor thread — unlike clip-path, this stays
+   smooth even under main-thread load (WebGL, cursor tracking, etc). The
+   outer .word-reveal-mask clips the inner span's slide so it doesn't peek
+   out from below before its transition starts. */
+.word-reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.word-reveal {
+  display: inline-block;
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), opacity 0.5s ease-out;
+  will-change: transform, opacity;
+}
+
+.word-reveal.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Eyebrow typewriter */
+.eyebrow-text {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+}
+
+/* Service card crop marks */
+.service-card {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  contain: layout style paint;
+}
+
+.service-card::before,
+.service-card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--brass);
+  border-style: solid;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.service-card::before {
+  top: -4px; left: -4px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.service-card::after {
+  bottom: -4px; right: -4px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.service-card:hover::before,
+.service-card:hover::after {
+  width: 18px;
+  height: 18px;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(32,31,27,0.12);
+}
+
+/* Button shimmer effect */
+.btn-solid {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-solid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-solid:hover::after {
+  transform: translateX(150%);
+}
+
+.btn-solid:active {
+  transform: translateY(1px) scale(0.985);
+  transition: transform 80ms;
+}
+
+/* Nav link underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* WhatsApp FAB bob animation */
+@keyframes waBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.wa-fab {
+  animation: waBob 3s ease-in-out infinite;
+}
+
+/* Teal gradient background */
+.bg-teal-gradient {
+  background: linear-gradient(135deg, #1E3A35 0%, #16291F 60%, #0E1F1A 100%);
+}
+
+/* FAQ accordion transition */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.faq-content.open {
+  max-height: 400px;
+}
+
+/* Before/after slider */
+.ba-slider {
+  position: relative;
+  overflow: hidden;
+  cursor: col-resize;
+  user-select: none;
+  border-radius: 3px;
+}
+
+/* Scroll ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 20s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Horizontal scroll track */
+.portfolio-track {
+  display: flex;
+  will-change: transform;
+}
+
+/* Progress bar */
+.scroll-progress-bar {
+  height: 2px;
+  background: var(--brass);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+
+/* Stamp rotate on hover */
+.stamp {
+  display: inline-block;
+  transform: rotate(6deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stamp:hover {
+  transform: rotate(10deg);
+}
+
+/* Toast notification */
+@keyframes toastIn {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toastOut {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(100%); opacity: 0; }
+}
+
+.toast {
+  animation: toastIn 0.3s ease;
+}
+
+.toast.dismiss {
+  animation: toastOut 0.3s ease forwards;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(32,31,27,0.06) 25%, rgba(32,31,27,0.1) 50%, rgba(32,31,27,0.06) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Floating label */
+.float-label-group {
+  position: relative;
+}
+
+.float-label-group input,
+.float-label-group select {
+  min-height: 3.375rem;
+}
+
+.float-label-group label {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+  pointer-events: none;
+}
+
+.float-label-group:focus-within label,
+.float-label-group.has-value label {
+  top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--brass);
+}
+
+.float-label-group input,
+.float-label-group textarea,
+.float-label-group select {
+  width: 100%;
+  padding: 1.4rem 1rem 0.5rem;
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 3px;
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.float-label-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%235B564C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+.float-label-group input:focus,
+.float-label-group textarea:focus,
+.float-label-group select:focus {
+  border-color: var(--brass);
+  box-shadow: 0 2px 8px rgba(169,118,61,0.15);
+}
+
+/* Brass stat pulse on hover */
+.stat-item:hover .stat-number {
+  animation: statPulse 0.4s ease;
+}
+
+@keyframes statPulse {
+  50% { transform: scale(1.06); }
+}
+
+/* Horizontal scroll container */
+.portfolio-h-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mobile CTA bar */
+.mobile-cta-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--teal);
+  display: flex;
+}
+
+@media (min-width: 761px) {
+  .mobile-cta-bar { display: none; }
+}
+
+/* Cursor blink for typewriter */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker-track { animation: none; }
+  .wa-fab { animation: none; }
+}
+
+/* Process connector line */
+.process-connector {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brass), transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.8s ease;
+}
+
+.process-connector.revealed {
+  transform: scaleX(1);
+}
+
+.reveal-up.revealed .process-connector {
+  transform: scaleX(1);
+}
+
+/* Scroll reveal — fade + rise, used to stagger cards/sections into view */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.reveal-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Portfolio image hover zoom (transition already set inline on the <img>) */
+.portfolio-card:hover img {
+  transform: scale(1.06);
+}
